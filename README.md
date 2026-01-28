@@ -1,3 +1,5 @@
+_This project is licensed under the MIT License - see the [LICENSE.txt](LICENSE.txt) file for details._
+
 # pitchdb
 
 Self-hosted baseball pitch data API. Ingests pitch-by-pitch Statcast data (2015-present) from the MLB Stats API, stores it in PostgreSQL, and serves it via a REST API.
