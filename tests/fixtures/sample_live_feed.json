@@ -1,0 +1,321 @@
+{
+  "gamePk": 745354,
+  "gameData": {
+    "game": {
+      "pk": 745354,
+      "type": "R"
+    },
+    "status": {
+      "abstractGameState": "Final",
+      "detailedState": "Final"
+    },
+    "teams": {
+      "away": {
+        "id": 121,
+        "name": "New York Mets"
+      },
+      "home": {
+        "id": 143,
+        "name": "Philadelphia Phillies"
+      }
+    },
+    "venue": {
+      "id": 2681,
+      "name": "Citizens Bank Park"
+    },
+    "players": {
+      "ID660271": {
+        "id": 660271,
+        "fullName": "Shohei Ohtani",
+        "firstName": "Shohei",
+        "lastName": "Ohtani",
+        "primaryPosition": {"abbreviation": "DH"},
+        "batSide": {"code": "L"},
+        "pitchHand": {"code": "R"},
+        "active": true
+      },
+      "ID543037": {
+        "id": 543037,
+        "fullName": "Gerrit Cole",
+        "firstName": "Gerrit",
+        "lastName": "Cole",
+        "primaryPosition": {"abbreviation": "P"},
+        "batSide": {"code": "R"},
+        "pitchHand": {"code": "R"},
+        "active": true
+      }
+    }
+  },
+  "liveData": {
+    "plays": {
+      "allPlays": [
+        {
+          "result": {
+            "event": "Strikeout",
+            "eventType": "strikeout",
+            "description": "Gerrit Cole strikes out Shohei Ohtani swinging."
+          },
+          "about": {
+            "atBatIndex": 0,
+            "inning": 1,
+            "halfInning": "top",
+            "isTopInning": true
+          },
+          "count": {
+            "balls": 1,
+            "strikes": 3,
+            "outs": 1
+          },
+          "matchup": {
+            "batter": {"id": 660271, "fullName": "Shohei Ohtani"},
+            "pitcher": {"id": 543037, "fullName": "Gerrit Cole"}
+          },
+          "playEvents": [
+            {
+              "isPitch": true,
+              "pitchNumber": 1,
+              "details": {
+                "call": {"code": "C", "description": "Called Strike"},
+                "description": "Called Strike",
+                "isStrike": true,
+                "isBall": false,
+                "isInPlay": false,
+                "type": {
+                  "code": "FF",
+                  "description": "Four-Seam Fastball"
+                }
+              },
+              "count": {"balls": 0, "strikes": 1, "outs": 0},
+              "pitchData": {
+                "startSpeed": 97.2,
+                "endSpeed": 89.1,
+                "strikeZoneTop": 3.5,
+                "strikeZoneBottom": 1.6,
+                "zone": 5,
+                "coordinates": {
+                  "pX": -0.15,
+                  "pZ": 2.45,
+                  "x0": -1.8,
+                  "y0": 50.0,
+                  "z0": 6.2,
+                  "vX0": 5.1,
+                  "vY0": -135.2,
+                  "vZ0": -6.8,
+                  "aX": -8.5,
+                  "aY": 28.3,
+                  "aZ": -15.2
+                },
+                "breaks": {
+                  "spinRate": 2450,
+                  "spinDirection": 210,
+                  "breakHorizontal": -6.2,
+                  "breakVertical": 15.8
+                },
+                "extension": 6.8
+              },
+              "hitData": {}
+            },
+            {
+              "isPitch": true,
+              "pitchNumber": 2,
+              "details": {
+                "call": {"code": "B", "description": "Ball"},
+                "description": "Ball",
+                "isStrike": false,
+                "isBall": true,
+                "isInPlay": false,
+                "type": {
+                  "code": "SL",
+                  "description": "Slider"
+                }
+              },
+              "count": {"balls": 1, "strikes": 1, "outs": 0},
+              "pitchData": {
+                "startSpeed": 88.5,
+                "endSpeed": 81.2,
+                "strikeZoneTop": 3.5,
+                "strikeZoneBottom": 1.6,
+                "zone": 14,
+                "coordinates": {
+                  "pX": -1.2,
+                  "pZ": 1.1,
+                  "x0": -1.5,
+                  "y0": 50.0,
+                  "z0": 6.1,
+                  "vX0": 3.2,
+                  "vY0": -128.5,
+                  "vZ0": -4.2,
+                  "aX": -3.8,
+                  "aY": 22.1,
+                  "aZ": -30.5
+                },
+                "breaks": {
+                  "spinRate": 2650,
+                  "spinDirection": 45,
+                  "breakHorizontal": 2.8,
+                  "breakVertical": -4.5
+                },
+                "extension": 6.7
+              },
+              "hitData": {}
+            },
+            {
+              "isPitch": true,
+              "pitchNumber": 3,
+              "details": {
+                "call": {"code": "S", "description": "Swinging Strike"},
+                "description": "Swinging Strike",
+                "isStrike": true,
+                "isBall": false,
+                "isInPlay": false,
+                "type": {
+                  "code": "FF",
+                  "description": "Four-Seam Fastball"
+                }
+              },
+              "count": {"balls": 1, "strikes": 2, "outs": 0},
+              "pitchData": {
+                "startSpeed": 98.1,
+                "endSpeed": 90.0,
+                "strikeZoneTop": 3.5,
+                "strikeZoneBottom": 1.6,
+                "zone": 2,
+                "coordinates": {
+                  "pX": 0.1,
+                  "pZ": 3.2,
+                  "x0": -1.7,
+                  "y0": 50.0,
+                  "z0": 6.3,
+                  "vX0": 5.5,
+                  "vY0": -136.0,
+                  "vZ0": -5.5,
+                  "aX": -9.0,
+                  "aY": 29.0,
+                  "aZ": -14.8
+                },
+                "breaks": {
+                  "spinRate": 2480,
+                  "spinDirection": 212,
+                  "breakHorizontal": -6.5,
+                  "breakVertical": 16.1
+                },
+                "extension": 6.8
+              },
+              "hitData": {}
+            },
+            {
+              "isPitch": true,
+              "pitchNumber": 4,
+              "details": {
+                "call": {"code": "S", "description": "Swinging Strike"},
+                "description": "Swinging Strike",
+                "isStrike": true,
+                "isBall": false,
+                "isInPlay": false,
+                "type": {
+                  "code": "SL",
+                  "description": "Slider"
+                }
+              },
+              "count": {"balls": 1, "strikes": 3, "outs": 0},
+              "pitchData": {
+                "startSpeed": 89.0,
+                "endSpeed": 82.0,
+                "strikeZoneTop": 3.5,
+                "strikeZoneBottom": 1.6,
+                "zone": 9,
+                "coordinates": {
+                  "pX": 0.5,
+                  "pZ": 1.8,
+                  "x0": -1.4,
+                  "y0": 50.0,
+                  "z0": 6.0,
+                  "vX0": 4.0,
+                  "vY0": -129.0,
+                  "vZ0": -5.0,
+                  "aX": -2.5,
+                  "aY": 23.0,
+                  "aZ": -31.0
+                },
+                "breaks": {
+                  "spinRate": 2700,
+                  "spinDirection": 50,
+                  "breakHorizontal": 3.0,
+                  "breakVertical": -5.0
+                },
+                "extension": 6.7
+              },
+              "hitData": {}
+            }
+          ],
+          "runners": []
+        },
+        {
+          "result": {
+            "event": "Single",
+            "eventType": "single",
+            "description": "Player X singles on a line drive."
+          },
+          "about": {
+            "atBatIndex": 1,
+            "inning": 1,
+            "halfInning": "top",
+            "isTopInning": true
+          },
+          "count": {
+            "balls": 0,
+            "strikes": 1,
+            "outs": 1
+          },
+          "matchup": {
+            "batter": {"id": 660271, "fullName": "Shohei Ohtani"},
+            "pitcher": {"id": 543037, "fullName": "Gerrit Cole"}
+          },
+          "playEvents": [
+            {
+              "isPitch": true,
+              "pitchNumber": 1,
+              "details": {
+                "call": {"code": "X", "description": "In play, no out"},
+                "description": "In play, no out",
+                "isStrike": false,
+                "isBall": false,
+                "isInPlay": true,
+                "type": {
+                  "code": "CH",
+                  "description": "Changeup"
+                }
+              },
+              "count": {"balls": 0, "strikes": 0, "outs": 1},
+              "pitchData": {
+                "startSpeed": 86.5,
+                "endSpeed": 79.0,
+                "strikeZoneTop": 3.5,
+                "strikeZoneBottom": 1.6,
+                "zone": 5,
+                "coordinates": {
+                  "pX": 0.0,
+                  "pZ": 2.5
+                },
+                "breaks": {
+                  "spinRate": 1650,
+                  "spinDirection": 230,
+                  "breakHorizontal": -12.0,
+                  "breakVertical": 6.5
+                },
+                "extension": 6.5
+              },
+              "hitData": {
+                "launchSpeed": 102.5,
+                "launchAngle": 12.0,
+                "totalDistance": 215,
+                "trajectory": "line_drive"
+              }
+            }
+          ],
+          "runners": []
+        }
+      ]
+    }
+  }
+}

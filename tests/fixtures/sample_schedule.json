@@ -1,0 +1,46 @@
+{
+  "totalItems": 1,
+  "totalEvents": 0,
+  "totalGames": 1,
+  "totalGamesInProgress": 0,
+  "dates": [
+    {
+      "date": "2024-10-01",
+      "totalItems": 1,
+      "totalEvents": 0,
+      "totalGames": 1,
+      "games": [
+        {
+          "gamePk": 745354,
+          "gameType": "R",
+          "season": "2024",
+          "gameDate": "2024-10-01T23:05:00Z",
+          "status": {
+            "abstractGameState": "Final",
+            "detailedState": "Final"
+          },
+          "teams": {
+            "away": {
+              "score": 3,
+              "team": {
+                "id": 121,
+                "name": "New York Mets"
+              }
+            },
+            "home": {
+              "score": 2,
+              "team": {
+                "id": 143,
+                "name": "Philadelphia Phillies"
+              }
+            }
+          },
+          "venue": {
+            "id": 2681,
+            "name": "Citizens Bank Park"
+          }
+        }
+      ]
+    }
+  ]
+}
