@@ -1,8 +1,12 @@
 """FastAPI application factory."""
 
 from fastapi import FastAPI
+from starlette.middleware.sessions import SessionMiddleware
 
-from pitchdb.api.routers import games, health, pitches, players
+from pitchdb.api.middleware import UsageTrackingMiddleware
+from pitchdb.api.routers import auth, dashboard_api, games, health, pitches, players
+from pitchdb.config import settings
+from pitchdb.web import router as web_router
 
 
 def create_app() -> FastAPI:
@@ -12,9 +16,30 @@ def create_app() -> FastAPI:
         version="0.1.0",
     )
 
+    # Session middleware for OAuth state (required by authlib)
+    app.add_middleware(
+        SessionMiddleware,
+        secret_key=settings.session_secret or "dev-secret-change-in-production",
+    )
+
+    # Usage tracking middleware
+    app.add_middleware(UsageTrackingMiddleware)
+
+    # Health check (no auth required)
     app.include_router(health.router)
+
+    # Data API routers (require API key)
     app.include_router(pitches.router)
     app.include_router(games.router)
     app.include_router(players.router)
+
+    # Auth routers (OAuth login/callback/logout)
+    app.include_router(auth.router)
+
+    # Dashboard API (requires session auth)
+    app.include_router(dashboard_api.router)
+
+    # Web pages (login, dashboard)
+    app.include_router(web_router)
 
     return app

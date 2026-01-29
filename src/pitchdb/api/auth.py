@@ -2,7 +2,7 @@
 
 import hashlib
 
-from fastapi import Depends, HTTPException, Security
+from fastapi import Depends, HTTPException, Request, Security
 from fastapi.security import APIKeyHeader
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -19,6 +19,7 @@ def hash_key(key: str) -> str:
 
 
 async def require_api_key(
+    request: Request,
     api_key: str = Security(api_key_header),
     session: AsyncSession = Depends(get_session),
 ) -> str:
@@ -30,6 +31,9 @@ async def require_api_key(
     db_key = result.scalar_one_or_none()
     if db_key is None:
         raise HTTPException(status_code=401, detail="Invalid or inactive API key")
+
+    # Store api_key_id in request state for usage tracking middleware
+    request.state.api_key_id = db_key.id
 
     # Update last_used_at
     await session.execute(
