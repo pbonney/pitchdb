@@ -31,7 +31,9 @@ def parse_game(schedule_entry: dict, game_date: date) -> dict:
     return {
         "game_pk": game_pk,
         "game_date": game_date,
-        "game_type": schedule_entry.get("gameType", game_data.get("game", {}).get("type")),
+        "game_type": schedule_entry.get(
+            "gameType", game_data.get("game", {}).get("type")
+        ),
         "status": status,
         "home_team_id": home_team.get("id"),
         "away_team_id": away_team.get("id"),
@@ -51,16 +53,18 @@ def parse_players(live_feed: dict) -> list[dict]:
     player_map = game_data.get("players", {})
 
     for key, p in player_map.items():
-        players.append({
-            "player_id": p.get("id"),
-            "full_name": p.get("fullName"),
-            "first_name": p.get("firstName"),
-            "last_name": p.get("lastName"),
-            "primary_position": p.get("primaryPosition", {}).get("abbreviation"),
-            "bat_side": p.get("batSide", {}).get("code"),
-            "pitch_hand": p.get("pitchHand", {}).get("code"),
-            "active": p.get("active"),
-        })
+        players.append(
+            {
+                "player_id": p.get("id"),
+                "full_name": p.get("fullName"),
+                "first_name": p.get("firstName"),
+                "last_name": p.get("lastName"),
+                "primary_position": p.get("primaryPosition", {}).get("abbreviation"),
+                "bat_side": p.get("batSide", {}).get("code"),
+                "pitch_hand": p.get("pitchHand", {}).get("code"),
+                "active": p.get("active"),
+            }
+        )
 
     return players
 
@@ -83,7 +87,11 @@ def _is_whiff(call_code: str | None, description: str | None) -> bool:
     whiff_codes = {"S", "W", "T"}
     if call_code in whiff_codes:
         return True
-    if description and "swinging" in description.lower() and "foul" not in description.lower():
+    if (
+        description
+        and "swinging" in description.lower()
+        and "foul" not in description.lower()
+    ):
         return True
     return False
 
@@ -103,13 +111,8 @@ def parse_pitches(live_feed: dict, game_pk: int) -> list[dict]:
         pitcher_id = matchup.get("pitcher", {}).get("id")
         batter_id = matchup.get("batter", {}).get("id")
 
-        count_data = play.get("count", {})
         result = play.get("result", {})
         play_events = play.get("playEvents", [])
-        num_events = len(play_events)
-
-        # Track runners from play.get("runners")
-        runners = play.get("runners", [])
 
         for event in play_events:
             if not event.get("isPitch", False):
@@ -152,8 +155,12 @@ def parse_pitches(live_feed: dict, game_pk: int) -> list[dict]:
                 "spin_direction": pitch_data.get("breaks", {}).get("spinDirection"),
                 "break_x": breaks.get("breakHorizontal"),
                 "break_z": breaks.get("breakVertical"),
-                "plate_x": coordinates.get("x") if "strikeZoneTop" not in coordinates else pitch_data.get("coordinates", {}).get("pX"),
-                "plate_z": coordinates.get("y") if "strikeZoneTop" not in coordinates else pitch_data.get("coordinates", {}).get("pZ"),
+                "plate_x": coordinates.get("x")
+                if "strikeZoneTop" not in coordinates
+                else pitch_data.get("coordinates", {}).get("pX"),
+                "plate_z": coordinates.get("y")
+                if "strikeZoneTop" not in coordinates
+                else pitch_data.get("coordinates", {}).get("pZ"),
                 "zone": pitch_data.get("zone"),
                 "sz_top": pitch_data.get("strikeZoneTop"),
                 "sz_bottom": pitch_data.get("strikeZoneBottom"),

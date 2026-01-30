@@ -74,9 +74,7 @@ async def get_player(
     player_id: int,
     session: AsyncSession = Depends(get_session),
 ):
-    result = await session.execute(
-        select(Player).where(Player.player_id == player_id)
-    )
+    result = await session.execute(select(Player).where(Player.player_id == player_id))
     player = result.scalar_one_or_none()
     if player is None:
         raise HTTPException(status_code=404, detail="Player not found")
@@ -103,11 +101,11 @@ async def get_player_pitches(
     elif role == "batter":
         filter_col = Pitch.batter_id
     else:
-        raise HTTPException(status_code=400, detail="role must be 'pitcher' or 'batter'")
+        raise HTTPException(
+            status_code=400, detail="role must be 'pitcher' or 'batter'"
+        )
 
-    count_query = (
-        select(func.count()).select_from(Pitch).where(filter_col == player_id)
-    )
+    count_query = select(func.count()).select_from(Pitch).where(filter_col == player_id)
     total_result = await session.execute(count_query)
     total = total_result.scalar()
 

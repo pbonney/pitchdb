@@ -11,6 +11,19 @@ class Settings(BaseSettings):
     daily_update_cron: str = "0 6 * * *"
     gap_check_cron: str = "0 3 * * 0"
 
+    # OAuth settings
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    microsoft_client_id: str = ""
+    microsoft_client_secret: str = ""
+
+    # Session settings
+    session_secret: str = ""
+    session_expire_hours: int = 24 * 7  # 1 week
+
+    # Base URL for OAuth callbacks
+    base_url: str = "http://localhost:8000"
+
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 
     @model_validator(mode="after")
@@ -22,6 +35,14 @@ class Settings(BaseSettings):
         elif url.startswith("postgresql://"):
             self.database_url = url.replace("postgresql://", "postgresql+asyncpg://", 1)
         return self
+
+    @property
+    def google_oauth_enabled(self) -> bool:
+        return bool(self.google_client_id and self.google_client_secret)
+
+    @property
+    def microsoft_oauth_enabled(self) -> bool:
+        return bool(self.microsoft_client_id and self.microsoft_client_secret)
 
 
 settings = Settings()

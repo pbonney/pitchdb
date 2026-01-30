@@ -47,13 +47,15 @@ class MLBClient:
                         wait = RETRY_BACKOFF_BASE ** (attempt + 1)
                         logger.warning(
                             "MLB API returned %d for %s, retrying in %ds (attempt %d/%d)",
-                            resp.status_code, path, wait, attempt + 1, MAX_RETRIES,
+                            resp.status_code,
+                            path,
+                            wait,
+                            attempt + 1,
+                            MAX_RETRIES,
                         )
                         await asyncio.sleep(wait)
                         continue
-                    logger.error(
-                        "MLB API returned %d for %s", resp.status_code, path
-                    )
+                    logger.error("MLB API returned %d for %s", resp.status_code, path)
                     return None
                 except httpx.HTTPError as e:
                     wait = RETRY_BACKOFF_BASE ** (attempt + 1)
@@ -67,7 +69,9 @@ class MLBClient:
 
     async def get_schedule(self, game_date: date) -> list[dict]:
         """Get list of games for a given date."""
-        path = f"/api/v1/schedule?date={game_date.isoformat()}&sportId=1&hydrate=linescore"
+        path = (
+            f"/api/v1/schedule?date={game_date.isoformat()}&sportId=1&hydrate=linescore"
+        )
         data = await self._request(path)
         if not data:
             return []

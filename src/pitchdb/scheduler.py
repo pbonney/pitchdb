@@ -27,12 +27,14 @@ def _parse_cron(expr: str) -> dict:
 
 def _run_daily_update():
     from pitchdb.ingest.daily import daily_update
+
     logger.info("Scheduler: running daily update")
     asyncio.run(daily_update())
 
 
 def _run_gap_check():
     from pitchdb.ingest.gaps import check_and_fill_gaps
+
     logger.info("Scheduler: running gap check")
     asyncio.run(check_and_fill_gaps())
 

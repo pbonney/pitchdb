@@ -131,6 +131,31 @@ The server runs two background jobs:
 
 Configure schedules via `DAILY_UPDATE_CRON` and `GAP_CHECK_CRON` in `.env`.
 
+## Web Dashboard
+
+The web dashboard provides OAuth login (Google/Microsoft) and API key management.
+
+### Setup
+
+```bash
+# Generate .env with session secret
+./scripts/setup-env.sh
+
+# (Optional) Add OAuth credentials to .env
+# See docs/SECRETS.md for details
+```
+
+### Endpoints
+
+| Path | Description |
+|------|-------------|
+| `/login` | OAuth login page |
+| `/dashboard` | API key management & usage stats |
+| `/auth/google/login` | Start Google OAuth flow |
+| `/auth/microsoft/login` | Start Microsoft OAuth flow |
+
+For detailed OAuth setup and secrets management, see [docs/SECRETS.md](docs/SECRETS.md).
+
 ## Development
 
 ```bash

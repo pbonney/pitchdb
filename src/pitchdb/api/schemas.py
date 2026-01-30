@@ -1,8 +1,8 @@
 """Pydantic response and query models."""
 
-from datetime import date, datetime
+from datetime import date
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
 # --- Response Models ---

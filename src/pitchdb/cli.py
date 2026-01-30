@@ -37,9 +37,12 @@ def serve(host: str | None, port: int | None, no_scheduler: bool):
 
     if not no_scheduler:
         from pitchdb.scheduler import create_scheduler
+
         scheduler = create_scheduler()
         scheduler.start()
-        click.echo(f"Scheduler started (daily update: {settings.daily_update_cron}, gap check: {settings.gap_check_cron})")
+        click.echo(
+            f"Scheduler started (daily update: {settings.daily_update_cron}, gap check: {settings.gap_check_cron})"
+        )
 
     click.echo(f"Starting server on {h}:{p}")
     click.echo(f"API docs: http://{h}:{p}/docs")
@@ -95,8 +98,6 @@ def create_key(label: str):
     """Create a new API key."""
 
     async def _create():
-        from sqlalchemy.ext.asyncio import AsyncSession
-
         from pitchdb.database import async_session
         from pitchdb.models import ApiKey
 
@@ -135,7 +136,9 @@ def list_keys():
         click.echo("No API keys found.")
         return
 
-    click.echo(f"{'ID':<5} {'Label':<30} {'Active':<8} {'Created':<20} {'Last Used':<20}")
+    click.echo(
+        f"{'ID':<5} {'Label':<30} {'Active':<8} {'Created':<20} {'Last Used':<20}"
+    )
     click.echo("-" * 83)
     for k in keys:
         last_used = str(k.last_used_at)[:19] if k.last_used_at else "Never"
@@ -157,9 +160,7 @@ def revoke_key(key_id: int):
         from pitchdb.models import ApiKey
 
         async with async_session() as session:
-            result = await session.execute(
-                select(ApiKey).where(ApiKey.id == key_id)
-            )
+            result = await session.execute(select(ApiKey).where(ApiKey.id == key_id))
             key = result.scalar_one_or_none()
             if key is None:
                 return False
