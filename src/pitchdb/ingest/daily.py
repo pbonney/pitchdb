@@ -3,12 +3,10 @@
 import logging
 from datetime import date, timedelta
 
-from sqlalchemy import select
 
 from pitchdb.database import async_session
 from pitchdb.ingest.backfill import ingest_game
 from pitchdb.ingest.client import MLBClient
-from pitchdb.models import Game
 
 logger = logging.getLogger(__name__)
 

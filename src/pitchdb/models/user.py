@@ -1,12 +1,18 @@
 """User model for OAuth authentication."""
 
+from __future__ import annotations
+
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import Boolean, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
 from pitchdb.models.base import Base
+
+if TYPE_CHECKING:
+    from pitchdb.models.api_key import ApiKey
 
 
 class User(Base):

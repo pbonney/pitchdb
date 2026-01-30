@@ -1,10 +1,9 @@
 """Historical backfill: ingest all games from a date range."""
 
-import asyncio
 import logging
 from datetime import date, timedelta
 
-from sqlalchemy import select, text
+from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 

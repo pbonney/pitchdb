@@ -95,7 +95,6 @@ def create_key(label: str):
     """Create a new API key."""
 
     async def _create():
-        from sqlalchemy.ext.asyncio import AsyncSession
 
         from pitchdb.database import async_session
         from pitchdb.models import ApiKey

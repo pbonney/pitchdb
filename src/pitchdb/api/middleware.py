@@ -7,7 +7,7 @@ from fastapi import Request, Response
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from pitchdb.database import async_session
-from pitchdb.models import ApiKey, ApiUsage
+from pitchdb.models import ApiUsage
 
 
 class UsageTrackingMiddleware(BaseHTTPMiddleware):

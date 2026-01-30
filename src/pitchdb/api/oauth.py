@@ -1,7 +1,6 @@
 """OAuth integration with Google and Microsoft using authlib."""
 
 from authlib.integrations.starlette_client import OAuth
-from starlette.config import Config
 
 from pitchdb.config import settings
 

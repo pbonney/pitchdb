@@ -103,13 +103,8 @@ def parse_pitches(live_feed: dict, game_pk: int) -> list[dict]:
         pitcher_id = matchup.get("pitcher", {}).get("id")
         batter_id = matchup.get("batter", {}).get("id")
 
-        count_data = play.get("count", {})
         result = play.get("result", {})
         play_events = play.get("playEvents", [])
-        num_events = len(play_events)
-
-        # Track runners from play.get("runners")
-        runners = play.get("runners", [])
 
         for event in play_events:
             if not event.get("isPitch", False):
