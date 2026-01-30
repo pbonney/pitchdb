@@ -3,7 +3,10 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    database_url: str = "postgresql+asyncpg://pitchdb:pitchdb@localhost:5432/pitchdb"
+    environment: str = "development"  # "development" or "production"
+    database_url: str = (
+        "postgresql+asyncpg://pitchdb:pitchdb@localhost:5432/pitchdb"  # Local dev only
+    )
     api_host: str = "0.0.0.0"
     api_port: int = 8000
     run_backfill: bool = False
@@ -34,6 +37,17 @@ class Settings(BaseSettings):
             self.database_url = url.replace("postgres://", "postgresql+asyncpg://", 1)
         elif url.startswith("postgresql://"):
             self.database_url = url.replace("postgresql://", "postgresql+asyncpg://", 1)
+        return self
+
+    @model_validator(mode="after")
+    def _check_production_credentials(self):
+        """Refuse to start in production with default database credentials."""
+        if self.environment == "production":
+            if "pitchdb:pitchdb@" in self.database_url:
+                raise ValueError(
+                    "Default database credentials detected in production. "
+                    "Set DATABASE_URL with secure credentials."
+                )
         return self
 
     @property
