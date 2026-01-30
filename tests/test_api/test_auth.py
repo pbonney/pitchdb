@@ -33,14 +33,16 @@ class TestLoginPage:
 
 class TestOAuthRoutes:
     def test_google_login_returns_501_when_not_configured(self, client):
-        resp = client.get("/auth/google/login", follow_redirects=False)
-        # Without OAuth configured, should return 501
-        assert resp.status_code == 501
+        with patch("pitchdb.api.routers.auth.get_google_client", return_value=None):
+            resp = client.get("/auth/google/login", follow_redirects=False)
+            # Without OAuth configured, should return 501
+            assert resp.status_code == 501
 
     def test_microsoft_login_returns_501_when_not_configured(self, client):
-        resp = client.get("/auth/microsoft/login", follow_redirects=False)
-        # Without OAuth configured, should return 501
-        assert resp.status_code == 501
+        with patch("pitchdb.api.routers.auth.get_microsoft_client", return_value=None):
+            resp = client.get("/auth/microsoft/login", follow_redirects=False)
+            # Without OAuth configured, should return 501
+            assert resp.status_code == 501
 
     def test_logout_clears_session(self, client):
         resp = client.get("/auth/logout", follow_redirects=False)

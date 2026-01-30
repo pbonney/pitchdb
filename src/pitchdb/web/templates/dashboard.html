@@ -14,7 +14,11 @@
                 <div class="flex items-center space-x-4">
                     <span class="text-sm text-gray-600">{{ user.email }}</span>
                     {% if user.picture_url %}
-                    <img class="h-8 w-8 rounded-full" src="{{ user.picture_url }}" alt="">
+                    <img class="h-8 w-8 rounded-full" src="{{ user.picture_url }}" alt=""
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="h-8 w-8 rounded-full bg-gray-300 items-center justify-center hidden">
+                        <span class="text-sm font-medium text-gray-600">{{ user.email[0].upper() }}</span>
+                    </div>
                     {% else %}
                     <div class="h-8 w-8 rounded-full bg-gray-300 flex items-center justify-center">
                         <span class="text-sm font-medium text-gray-600">{{ user.email[0].upper() }}</span>
