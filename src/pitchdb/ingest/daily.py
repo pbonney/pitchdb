@@ -20,8 +20,7 @@ async def daily_update() -> None:
         logger.info("Daily update: processing %s", yesterday.isoformat())
         games = await client.get_schedule(yesterday)
         final_games = [
-            g for g in games
-            if g.get("status", {}).get("abstractGameState") == "Final"
+            g for g in games if g.get("status", {}).get("abstractGameState") == "Final"
         ]
 
         for game in final_games:
@@ -39,16 +38,15 @@ async def daily_update() -> None:
             check_date = three_days_ago + timedelta(days=day_offset)
             games = await client.get_schedule(check_date)
             newly_final = [
-                g for g in games
+                g
+                for g in games
                 if g.get("status", {}).get("abstractGameState") == "Final"
             ]
             for game in newly_final:
                 game_pk = game["gamePk"]
                 async with async_session() as session:
                     try:
-                        await ingest_game(
-                            client, session, game_pk, check_date, game
-                        )
+                        await ingest_game(client, session, game_pk, check_date, game)
                     except Exception:
                         logger.exception("Error ingesting game %d", game_pk)
 

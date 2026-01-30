@@ -27,7 +27,9 @@ def upgrade() -> None:
         sa.Column("oauth_provider", sa.String(20), nullable=False),
         sa.Column("oauth_sub", sa.String(255), nullable=False),
         sa.Column("is_active", sa.Boolean(), nullable=False, server_default="true"),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
         sa.Column("last_login_at", sa.DateTime(timezone=True), nullable=True),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("email"),
@@ -51,13 +53,17 @@ def upgrade() -> None:
         sa.Column("method", sa.String(10), nullable=False),
         sa.Column("status_code", sa.Integer(), nullable=False),
         sa.Column("response_time_ms", sa.Integer(), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
         sa.PrimaryKeyConstraint("id"),
         sa.ForeignKeyConstraint(["api_key_id"], ["api_keys.id"]),
     )
     op.create_index("ix_api_usage_api_key_id", "api_usage", ["api_key_id"])
     op.create_index("ix_api_usage_created_at", "api_usage", ["created_at"])
-    op.create_index("ix_api_usage_key_created", "api_usage", ["api_key_id", "created_at"])
+    op.create_index(
+        "ix_api_usage_key_created", "api_usage", ["api_key_id", "created_at"]
+    )
 
 
 def downgrade() -> None:

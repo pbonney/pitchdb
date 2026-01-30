@@ -146,7 +146,9 @@ async def get_usage_stats(
 
     # Total requests
     total_result = await session.execute(
-        select(func.count()).select_from(ApiUsage).where(ApiUsage.api_key_id.in_(api_key_ids))
+        select(func.count())
+        .select_from(ApiUsage)
+        .where(ApiUsage.api_key_id.in_(api_key_ids))
     )
     total = total_result.scalar() or 0
 
@@ -223,7 +225,9 @@ async def get_endpoint_breakdown(
             endpoint=row.endpoint,
             method=row.method,
             count=row.count,
-            avg_response_time_ms=float(row.avg_response_time_ms) if row.avg_response_time_ms else None,
+            avg_response_time_ms=float(row.avg_response_time_ms)
+            if row.avg_response_time_ms
+            else None,
         )
         for row in result.all()
     ]
@@ -254,10 +258,7 @@ async def get_daily_usage(
         .order_by(func.date(ApiUsage.created_at))
     )
 
-    return [
-        DailyUsage(date=str(row.date), count=row.count)
-        for row in result.all()
-    ]
+    return [DailyUsage(date=str(row.date), count=row.count) for row in result.all()]
 
 
 @router.get("/usage", response_model=DetailedUsage)
@@ -267,9 +268,7 @@ async def get_usage(
 ):
     """Get usage stats for all of the current user's API keys."""
     # Get all user's API key IDs
-    result = await session.execute(
-        select(ApiKey.id).where(ApiKey.user_id == user.id)
-    )
+    result = await session.execute(select(ApiKey.id).where(ApiKey.user_id == user.id))
     api_key_ids = [row[0] for row in result.all()]
 
     stats = await get_usage_stats(session, api_key_ids)

@@ -21,7 +21,8 @@ def create_session_token(user_id: int) -> str:
     payload = {
         "sub": str(user_id),
         "iat": datetime.now(timezone.utc),
-        "exp": datetime.now(timezone.utc) + timedelta(hours=settings.session_expire_hours),
+        "exp": datetime.now(timezone.utc)
+        + timedelta(hours=settings.session_expire_hours),
     }
     return jwt.encode(payload, settings.session_secret, algorithm="HS256")
 

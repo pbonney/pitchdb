@@ -130,9 +130,7 @@ async def usage_partial(
         get_usage_stats,
     )
 
-    result = await session.execute(
-        select(ApiKey.id).where(ApiKey.user_id == user.id)
-    )
+    result = await session.execute(select(ApiKey.id).where(ApiKey.user_id == user.id))
     api_key_ids = [row[0] for row in result.all()]
 
     stats = await get_usage_stats(session, api_key_ids)

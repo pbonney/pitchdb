@@ -38,7 +38,10 @@ class TestHealthEndpoint:
         assert resp.json() == {"status": "ok"}
 
     def test_health_db_down(self, client):
-        with patch("pitchdb.api.routers.health.async_session", _mock_async_session(healthy=False)):
+        with patch(
+            "pitchdb.api.routers.health.async_session",
+            _mock_async_session(healthy=False),
+        ):
             resp = client.get("/health")
         assert resp.status_code == 503
         assert resp.json() == {"status": "unhealthy"}

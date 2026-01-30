@@ -39,9 +39,7 @@ async def query_games(
     if date_to is not None:
         filters.append(Game.game_date <= date_to)
     if team_id is not None:
-        filters.append(
-            (Game.home_team_id == team_id) | (Game.away_team_id == team_id)
-        )
+        filters.append((Game.home_team_id == team_id) | (Game.away_team_id == team_id))
     if game_type is not None:
         filters.append(Game.game_type == game_type)
 
@@ -88,7 +86,9 @@ async def get_game_pitches(
     if game_result.scalar_one_or_none() is None:
         raise HTTPException(status_code=404, detail="Game not found")
 
-    count_query = select(func.count()).select_from(Pitch).where(Pitch.game_pk == game_pk)
+    count_query = (
+        select(func.count()).select_from(Pitch).where(Pitch.game_pk == game_pk)
+    )
     total_result = await session.execute(count_query)
     total = total_result.scalar()
 
@@ -114,8 +114,12 @@ async def get_game_pitches(
 async def get_status(
     session: AsyncSession = Depends(get_session),
 ):
-    total_games = (await session.execute(select(func.count()).select_from(Game))).scalar()
-    total_pitches = (await session.execute(select(func.count()).select_from(Pitch))).scalar()
+    total_games = (
+        await session.execute(select(func.count()).select_from(Game))
+    ).scalar()
+    total_pitches = (
+        await session.execute(select(func.count()).select_from(Pitch))
+    ).scalar()
     games_ingested = (
         await session.execute(
             select(func.count()).select_from(Game).where(Game.pitches_ingested == True)  # noqa: E712

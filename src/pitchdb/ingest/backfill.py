@@ -40,9 +40,13 @@ async def ingest_game(
 
     # Parse game data
     game_row = parse_game(schedule_entry, game_date)
-    game_stmt = pg_insert(Game).values(**game_row).on_conflict_do_update(
-        index_elements=["game_pk"],
-        set_={k: v for k, v in game_row.items() if k != "game_pk"},
+    game_stmt = (
+        pg_insert(Game)
+        .values(**game_row)
+        .on_conflict_do_update(
+            index_elements=["game_pk"],
+            set_={k: v for k, v in game_row.items() if k != "game_pk"},
+        )
     )
     await session.execute(game_stmt)
 
@@ -51,9 +55,13 @@ async def ingest_game(
     for p in players:
         if p.get("player_id") is None:
             continue
-        player_stmt = pg_insert(Player).values(**p).on_conflict_do_update(
-            index_elements=["player_id"],
-            set_={k: v for k, v in p.items() if k != "player_id"},
+        player_stmt = (
+            pg_insert(Player)
+            .values(**p)
+            .on_conflict_do_update(
+                index_elements=["player_id"],
+                set_={k: v for k, v in p.items() if k != "player_id"},
+            )
         )
         await session.execute(player_stmt)
 
@@ -100,7 +108,8 @@ async def backfill(start_date: date, end_date: date) -> None:
 
             games = await client.get_schedule(current)
             final_games = [
-                g for g in games
+                g
+                for g in games
                 if g.get("status", {}).get("abstractGameState") == "Final"
             ]
 
@@ -109,7 +118,9 @@ async def backfill(start_date: date, end_date: date) -> None:
                 current += timedelta(days=1)
                 continue
 
-            logger.info("Found %d final games for %s", len(final_games), current.isoformat())
+            logger.info(
+                "Found %d final games for %s", len(final_games), current.isoformat()
+            )
 
             for game in final_games:
                 game_pk = game["gamePk"]
@@ -126,6 +137,4 @@ async def backfill(start_date: date, end_date: date) -> None:
 
             current += timedelta(days=1)
 
-    logger.info(
-        "Backfill complete: %d games, %d pitches", total_games, total_pitches
-    )
+    logger.info("Backfill complete: %d games, %d pitches", total_games, total_pitches)

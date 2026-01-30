@@ -17,10 +17,14 @@ if TYPE_CHECKING:
 
 class User(Base):
     __tablename__ = "users"
-    __table_args__ = (UniqueConstraint("oauth_provider", "oauth_sub", name="uq_users_oauth"),)
+    __table_args__ = (
+        UniqueConstraint("oauth_provider", "oauth_sub", name="uq_users_oauth"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
+    email: Mapped[str] = mapped_column(
+        String(255), unique=True, nullable=False, index=True
+    )
     name: Mapped[str | None] = mapped_column(String(100))
     picture_url: Mapped[str | None] = mapped_column(String(500))
     oauth_provider: Mapped[str] = mapped_column(String(20), nullable=False)

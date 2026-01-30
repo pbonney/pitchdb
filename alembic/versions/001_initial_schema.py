@@ -32,9 +32,15 @@ def upgrade() -> None:
         sa.Column("away_score", sa.SmallInteger(), nullable=True),
         sa.Column("venue_id", sa.Integer(), nullable=True),
         sa.Column("venue_name", sa.String(100), nullable=True),
-        sa.Column("pitches_ingested", sa.Boolean(), nullable=False, server_default="false"),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
+        sa.Column(
+            "pitches_ingested", sa.Boolean(), nullable=False, server_default="false"
+        ),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
         sa.PrimaryKeyConstraint("game_pk"),
     )
     op.create_index("ix_games_game_date", "games", ["game_date"])
@@ -56,8 +62,12 @@ def upgrade() -> None:
         sa.Column("bat_side", sa.String(1), nullable=True),
         sa.Column("pitch_hand", sa.String(1), nullable=True),
         sa.Column("active", sa.Boolean(), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
         sa.PrimaryKeyConstraint("player_id"),
     )
 
@@ -131,7 +141,9 @@ def upgrade() -> None:
         sa.Column("key_hash", sa.String(64), nullable=False),
         sa.Column("label", sa.String(100), nullable=True),
         sa.Column("is_active", sa.Boolean(), nullable=False, server_default="true"),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
         sa.Column("last_used_at", sa.DateTime(timezone=True), nullable=True),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("key_hash"),
