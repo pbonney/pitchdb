@@ -10,6 +10,12 @@ from pitchdb.web import router as web_router
 
 
 def create_app() -> FastAPI:
+    if not settings.session_secret:
+        raise ValueError(
+            "SESSION_SECRET environment variable is required. "
+            'Generate one with: python -c "import secrets; print(secrets.token_hex(32))"'
+        )
+
     app = FastAPI(
         title="pitchdb",
         description="Open-source baseball pitch data API backed by Statcast data",
@@ -19,7 +25,7 @@ def create_app() -> FastAPI:
     # Session middleware for OAuth state (required by authlib)
     app.add_middleware(
         SessionMiddleware,
-        secret_key=settings.session_secret or "dev-secret-change-in-production",
+        secret_key=settings.session_secret,
     )
 
     # Usage tracking middleware

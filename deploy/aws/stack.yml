@@ -167,6 +167,9 @@ Resources:
           PortMappings:
             - ContainerPort: 8000
               Protocol: tcp
+          Environment:
+            - Name: ENVIRONMENT
+              Value: production
           Secrets:
             - Name: DATABASE_URL
               ValueFrom: !Ref DatabaseUrlSecret
