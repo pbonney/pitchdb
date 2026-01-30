@@ -85,6 +85,44 @@ Resources:
         - 'postgresql+asyncpg://pitchdb:{{resolve:secretsmanager:${DbPasswordSecret}:SecretString}}@${DbEndpoint}:5432/pitchdb'
         - DbEndpoint: !GetAtt Database.Endpoint.Address
 
+  SessionSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: pitchdb/session-secret
+      Description: Session secret for pitchdb API
+      GenerateSecretString:
+        ExcludePunctuation: true
+        PasswordLength: 64
+
+  # ── OAuth Secrets (update via AWS CLI after stack creation) ────
+  GoogleClientId:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: pitchdb/google-client-id
+      Description: Google OAuth Client ID
+      SecretString: 'PLACEHOLDER'
+
+  GoogleClientSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: pitchdb/google-client-secret
+      Description: Google OAuth Client Secret
+      SecretString: 'PLACEHOLDER'
+
+  MicrosoftClientId:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: pitchdb/microsoft-client-id
+      Description: Microsoft OAuth Client ID
+      SecretString: 'PLACEHOLDER'
+
+  MicrosoftClientSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: pitchdb/microsoft-client-secret
+      Description: Microsoft OAuth Client Secret
+      SecretString: 'PLACEHOLDER'
+
   # ── CloudWatch ──────────────────────────────────────────────────
   LogGroup:
     Type: AWS::Logs::LogGroup
@@ -117,7 +155,7 @@ Resources:
                 Action:
                   - secretsmanager:GetSecretValue
                 Resource:
-                  - !Ref DatabaseUrlSecret
+                  - !Sub 'arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:pitchdb/*'
 
   TaskRole:
     Type: AWS::IAM::Role
@@ -170,9 +208,21 @@ Resources:
           Environment:
             - Name: ENVIRONMENT
               Value: production
+            - Name: BASE_URL
+              Value: https://app.pitch-db.com
           Secrets:
             - Name: DATABASE_URL
               ValueFrom: !Ref DatabaseUrlSecret
+            - Name: SESSION_SECRET
+              ValueFrom: !Ref SessionSecret
+            - Name: GOOGLE_CLIENT_ID
+              ValueFrom: !Ref GoogleClientId
+            - Name: GOOGLE_CLIENT_SECRET
+              ValueFrom: !Ref GoogleClientSecret
+            - Name: MICROSOFT_CLIENT_ID
+              ValueFrom: !Ref MicrosoftClientId
+            - Name: MICROSOFT_CLIENT_SECRET
+              ValueFrom: !Ref MicrosoftClientSecret
           LogConfiguration:
             LogDriver: awslogs
             Options:
